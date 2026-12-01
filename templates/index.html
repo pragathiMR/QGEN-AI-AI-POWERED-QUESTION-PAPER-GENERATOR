@@ -1,0 +1,6258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+<script>
+/* QGEN-AI shared theme: set before first paint (key: qgen-theme = dark | light, default dark) */
+(function(){var t='dark';try{if(localStorage.getItem('qgen-theme')==='light')t='light';}catch(e){}
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>QGEN-AI | AI Question Paper Generator</title>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           COLOR TOKENS  (Dark Navy + Royal Blue)
+        ========================================= */
+
+        :root {
+
+            --royal: #4169E1;
+            --royal-dark: #2A4BC0;
+            --royal-deep: #1B3A9E;
+
+            --navy: #0A1440;
+            --navy-deep: #060D2E;
+            --navy-night: #030720;
+
+            --sky: #8FB0FF;
+            --ice: #EAF0FF;
+            --mist: #C9D8FF;
+
+            --text: #1E2A4A;
+            --ink: #0F2468;
+
+            --muted-dark: #9FB4E8;
+
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            font-family:
+                'Plus Jakarta Sans',
+                sans-serif;
+
+            background:
+
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(65,105,225,.38),
+                    transparent 40%
+                ),
+
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(42,75,192,.30),
+                    transparent 40%
+                ),
+
+                linear-gradient(
+                    160deg,
+                    #0A1440,
+                    #060D2E 50%,
+                    #030720
+                );
+
+            background-attachment: fixed;
+
+            color:
+                var(--ice);
+
+            transition:
+                background .5s ease,
+                color .5s ease;
+
+        }
+
+
+        /* =========================================
+           PARTICLES
+        ========================================= */
+
+        #particles {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 0;
+
+            pointer-events: none;
+
+        }
+
+
+        .particle {
+
+            position: absolute;
+
+            width: 4px;
+
+            height: 4px;
+
+            background:
+                rgba(143,176,255,.55);
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 8px
+                rgba(143,176,255,.6);
+
+            animation:
+                particleFloat
+                linear infinite;
+
+        }
+
+
+        @keyframes particleFloat {
+
+            0% {
+
+                transform:
+                    translateY(100vh)
+                    scale(.4);
+
+                opacity: 0;
+
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: .8;
+            }
+
+            100% {
+
+                transform:
+                    translateY(-20vh)
+                    scale(1.2);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =========================================
+           FLOATING ORBS
+        ========================================= */
+
+        .orb {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: 0;
+
+            filter: blur(2px);
+
+            opacity: .32;
+
+            animation:
+                floatOrb
+                10s
+                ease-in-out
+                infinite;
+
+            transition:
+                translate .4s ease-out;
+
+        }
+
+
+        .orb1 {
+
+            width: 280px;
+            height: 280px;
+
+            top: 80px;
+            left: -60px;
+
+            background:
+                radial-gradient(
+                    circle at 30% 30%,
+                    #4169E1,
+                    #14298A
+                );
+
+        }
+
+
+        .orb2 {
+
+            width: 220px;
+            height: 220px;
+
+            right: -60px;
+
+            top: 45%;
+
+            background:
+                radial-gradient(
+                    circle at 30% 30%,
+                    #5B82F0,
+                    #1B3A9E
+                );
+
+            animation-delay: 2s;
+
+        }
+
+
+        .orb3 {
+
+            width: 160px;
+            height: 160px;
+
+            left: 10%;
+
+            bottom: 5%;
+
+            background:
+                radial-gradient(
+                    circle at 30% 30%,
+                    #4169E1,
+                    #0F2468
+                );
+
+            animation-delay: 4s;
+
+        }
+
+
+        @keyframes floatOrb {
+
+            0%,100% {
+
+                transform:
+                    translate(0,0);
+
+            }
+
+            33% {
+
+                transform:
+                    translate(20px,-35px);
+
+            }
+
+            66% {
+
+                transform:
+                    translate(-20px,-15px);
+
+            }
+
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        nav {
+
+            height: 78px;
+
+            padding:
+                0 7%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            position:
+                sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            background:
+                rgba(6,13,46,.84);
+
+            backdrop-filter:
+                blur(18px);
+
+            border-bottom:
+                1px solid
+                rgba(143,176,255,.18);
+
+            box-shadow:
+                0 4px 25px
+                rgba(0,0,0,.4);
+
+            animation:
+                navDrop
+                .8s
+                ease;
+
+        }
+
+
+        @keyframes navDrop {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(-50px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =========================================
+           NAV LOGO  (your logo image, unchanged)
+        ========================================= */
+
+        .nav-logo {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            text-decoration:
+                none;
+
+            cursor:
+                pointer;
+
+            transition:
+                transform .3s ease;
+
+        }
+
+
+        .nav-logo:hover {
+
+            transform:
+                translateY(-2px)
+                scale(1.03);
+
+        }
+
+
+        .nav-logo img {
+
+            width:
+                210px;
+
+            height:
+                64px;
+
+            object-fit:
+                contain;
+
+            display:
+                block;
+
+            filter:
+                drop-shadow(
+                    0 4px 14px
+                    rgba(143,176,255,.35)
+                );
+
+        }
+
+
+        /* =========================================
+           NAV LINKS
+        ========================================= */
+
+        .nav-links {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                28px;
+
+        }
+
+
+        .nav-links > a {
+
+            position:
+                relative;
+
+            color:
+                var(--ice);
+
+            text-decoration:
+                none;
+
+            font-size:
+                14px;
+
+            font-weight:
+                700;
+
+            transition:
+                .3s ease;
+
+        }
+
+
+        .nav-links > a::after {
+
+            content: "";
+
+            position:
+                absolute;
+
+            left: 0;
+
+            bottom: -7px;
+
+            width: 0;
+
+            height: 2px;
+
+            background:
+                var(--sky);
+
+            transition:
+                .3s ease;
+
+        }
+
+
+        .nav-links > a:hover {
+
+            color:
+                white;
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        .nav-links > a:hover::after {
+
+            width: 100%;
+
+        }
+
+
+        /* =========================================
+           LOGIN WRAPPER
+        ========================================= */
+
+        .login-wrapper {
+
+            position:
+                relative;
+
+        }
+
+
+        .nav-login-btn {
+
+            border:
+                none;
+
+            background:
+                transparent;
+
+            color:
+                var(--ice);
+
+            font-family:
+                'Plus Jakarta Sans',
+                sans-serif;
+
+            font-size:
+                14px;
+
+            font-weight:
+                700;
+
+            cursor:
+                pointer;
+
+            padding:
+                8px 0;
+
+            transition:
+                .3s ease;
+
+        }
+
+
+        .nav-login-btn:hover {
+
+            color:
+                var(--sky);
+
+        }
+
+
+        /* =========================================
+           LOGIN DROPDOWN
+        ========================================= */
+
+        .login-menu {
+
+            position:
+                absolute;
+
+            top:
+                48px;
+
+            right:
+                -45px;
+
+            width:
+                245px;
+
+            padding:
+                10px;
+
+            border-radius:
+                16px;
+
+            background:
+                rgba(8,18,64,.97);
+
+            border:
+                1px solid
+                rgba(143,176,255,.22);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,.55);
+
+            backdrop-filter:
+                blur(18px);
+
+            opacity:
+                0;
+
+            visibility:
+                hidden;
+
+            transform:
+                translateY(-8px)
+                rotateX(-12deg);
+
+            transform-origin:
+                top center;
+
+            transition:
+                .25s ease;
+
+            z-index:
+                500;
+
+        }
+
+
+        .login-menu.active {
+
+            opacity:
+                1;
+
+            visibility:
+                visible;
+
+            transform:
+                translateY(0)
+                rotateX(0);
+
+        }
+
+
+        .login-menu a {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            padding:
+                12px;
+
+            border-radius:
+                11px;
+
+            color:
+                var(--ice);
+
+            text-decoration:
+                none;
+
+            transition:
+                .25s ease;
+
+        }
+
+
+        .login-menu a:hover {
+
+            background:
+                rgba(143,176,255,.13);
+
+            transform:
+                translateX(4px);
+
+        }
+
+
+        .login-menu-icon {
+
+            width:
+                40px;
+
+            height:
+                40px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                10px;
+
+            background:
+                rgba(143,176,255,.14);
+
+            font-size:
+                18px;
+
+            flex-shrink:
+                0;
+
+        }
+
+
+        .login-menu-text {
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                2px;
+
+        }
+
+
+        .login-menu-text strong {
+
+            font-size:
+                13px;
+
+            color:
+                var(--ice);
+
+        }
+
+
+        .login-menu-text small {
+
+            font-size:
+                10px;
+
+            color:
+                var(--muted-dark);
+
+        }
+
+
+        /* =========================================
+           NAV REGISTER  (3D button)
+        ========================================= */
+
+        .nav-register {
+
+            padding:
+                10px 17px;
+
+            border-radius:
+                10px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #5B82F0,
+                    var(--royal)
+                );
+
+            color:
+                white !important;
+
+            font-size:
+                13px !important;
+
+            font-weight:
+                800 !important;
+
+            box-shadow:
+                0 4px 0 var(--royal-deep),
+                0 10px 18px rgba(65,105,225,.45);
+
+            transition:
+                .15s ease !important;
+
+        }
+
+
+        .nav-register:hover {
+
+            transform:
+                translateY(-2px) !important;
+
+            box-shadow:
+                0 6px 0 var(--royal-deep),
+                0 14px 22px rgba(65,105,225,.55);
+
+        }
+
+
+        .nav-register:active {
+
+            transform:
+                translateY(3px) !important;
+
+            box-shadow:
+                0 1px 0 var(--royal-deep);
+
+        }
+
+
+        .nav-register::after {
+
+            display:
+                none !important;
+
+        }
+
+
+        /* =========================================
+           THEME BUTTON
+        ========================================= */
+
+        .theme-btn {
+
+            width:
+                38px;
+
+            height:
+                38px;
+
+            border:
+                1px solid
+                rgba(143,176,255,.35);
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(143,176,255,.1);
+
+            color:
+                var(--ice);
+
+            cursor:
+                pointer;
+
+            transition:
+                .3s ease;
+
+        }
+
+
+        .theme-btn:hover {
+
+            transform:
+                rotate(25deg)
+                scale(1.1);
+
+            background:
+                rgba(143,176,255,.2);
+
+        }
+
+
+        /* =========================================
+           MOBILE MENU
+        ========================================= */
+
+        .menu-btn {
+
+            display:
+                none;
+
+            font-size:
+                25px;
+
+            cursor:
+                pointer;
+
+            color:
+                var(--ice);
+
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+
+            min-height:
+                calc(100vh - 78px);
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            align-items:
+                center;
+
+            padding:
+                55px 20px 140px;
+
+            position:
+                relative;
+
+            z-index:
+                5;
+
+        }
+
+
+        /* =========================================
+           3D PERSPECTIVE FLOOR
+        ========================================= */
+
+        .hero-floor {
+
+            position:
+                absolute;
+
+            left:
+                -25%;
+
+            right:
+                -25%;
+
+            bottom:
+                -4%;
+
+            height:
+                58%;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(143,176,255,.26) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(143,176,255,.26) 1px,
+                    transparent 1px
+                );
+
+            background-size:
+                64px 64px;
+
+            transform:
+                perspective(640px)
+                rotateX(64deg);
+
+            transform-origin:
+                center bottom;
+
+            -webkit-mask-image:
+                linear-gradient(
+                    to top,
+                    #000 8%,
+                    transparent 92%
+                );
+
+            mask-image:
+                linear-gradient(
+                    to top,
+                    #000 8%,
+                    transparent 92%
+                );
+
+            pointer-events:
+                none;
+
+            animation:
+                floorSlide
+                6s
+                linear
+                infinite;
+
+        }
+
+
+        @keyframes floorSlide {
+
+            from {
+                background-position:
+                    0 0;
+            }
+
+            to {
+                background-position:
+                    0 64px;
+            }
+
+        }
+
+
+        /* =========================================
+           3D SPINNING CUBES
+        ========================================= */
+
+        .hero-cube {
+
+            position:
+                absolute;
+
+            perspective:
+                700px;
+
+            pointer-events:
+                none;
+
+            z-index:
+                1;
+
+            transition:
+                translate .5s ease-out;
+
+        }
+
+
+        .cube {
+
+            --s: 54px;
+
+            position:
+                relative;
+
+            width:
+                var(--s);
+
+            height:
+                var(--s);
+
+            transform-style:
+                preserve-3d;
+
+            animation:
+                cubeSpin
+                18s
+                linear
+                infinite;
+
+        }
+
+
+        .cube i {
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            border:
+                1.5px solid
+                rgba(143,176,255,.7);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(65,105,225,.38),
+                    rgba(65,105,225,.06)
+                );
+
+            box-shadow:
+                inset 0 0 14px
+                rgba(143,176,255,.25);
+
+        }
+
+
+        .cube i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+        .cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+        .cube i:nth-child(3) { transform: rotateY(90deg)  translateZ(calc(var(--s) / 2)); }
+        .cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+        .cube i:nth-child(5) { transform: rotateX(90deg)  translateZ(calc(var(--s) / 2)); }
+        .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+
+        @keyframes cubeSpin {
+
+            from {
+                transform:
+                    rotateX(0)
+                    rotateY(0);
+            }
+
+            to {
+                transform:
+                    rotateX(360deg)
+                    rotateY(360deg);
+            }
+
+        }
+
+
+        .hc1 {
+            top: 14%;
+            left: 6%;
+        }
+
+        .hc2 {
+            top: 22%;
+            right: 7%;
+        }
+
+        .hc2 .cube {
+            --s: 40px;
+            animation-duration: 24s;
+            animation-direction: reverse;
+        }
+
+        .hc3 {
+            bottom: 18%;
+            left: 11%;
+        }
+
+        .hc3 .cube {
+            --s: 34px;
+            animation-duration: 14s;
+        }
+
+
+        /* =========================================
+           HERO STAGE  (tilts toward the mouse)
+        ========================================= */
+
+        .hero-stage {
+
+            position:
+                relative;
+
+            width:
+                850px;
+
+            max-width:
+                95%;
+
+            transform-style:
+                preserve-3d;
+
+            transform:
+                perspective(1600px)
+                rotateX(0)
+                rotateY(0);
+
+            transition:
+                transform .25s ease-out;
+
+            z-index:
+                2;
+
+        }
+
+
+        /* =========================================
+           3D ORBIT RINGS
+        ========================================= */
+
+        .orbit {
+
+            position:
+                absolute;
+
+            left:
+                50%;
+
+            top:
+                100%;
+
+            aspect-ratio:
+                1;
+
+            border-radius:
+                50%;
+
+            pointer-events:
+                none;
+
+            z-index:
+                0;
+
+        }
+
+
+        .orbit.o1 {
+
+            width:
+                116%;
+
+            border:
+                2px dashed
+                rgba(143,176,255,.6);
+
+            box-shadow:
+                0 0 40px rgba(65,105,225,.4),
+                inset 0 0 40px rgba(65,105,225,.25);
+
+            animation:
+                orbitFade 1.2s 1.2s both,
+                orbitSpin 30s linear infinite;
+
+        }
+
+
+        .orbit.o2 {
+
+            width:
+                94%;
+
+            border:
+                2px solid
+                rgba(65,105,225,.75);
+
+            box-shadow:
+                0 0 28px rgba(65,105,225,.55);
+
+            animation:
+                orbitFade 1.2s 1.4s both,
+                orbitSpin 20s linear infinite reverse;
+
+        }
+
+
+        @keyframes orbitFade {
+
+            from { opacity: 0; }
+            to   { opacity: 1; }
+
+        }
+
+
+        @keyframes orbitSpin {
+
+            from {
+                transform:
+                    translate(-50%,-50%)
+                    perspective(1100px)
+                    rotateX(76deg)
+                    rotateZ(0deg);
+            }
+
+            to {
+                transform:
+                    translate(-50%,-50%)
+                    perspective(1100px)
+                    rotateX(76deg)
+                    rotateZ(360deg);
+            }
+
+        }
+
+
+        /* =========================================
+           HERO BOX  (thick 3D slab)
+        ========================================= */
+
+        .hero-box {
+
+            width:
+                100%;
+
+            padding:
+                45px 50px 55px;
+
+            text-align:
+                center;
+
+            position:
+                relative;
+
+            border-radius:
+                28px;
+
+            transform-style:
+                preserve-3d;
+
+            z-index:
+                2;
+
+            animation:
+                boxIn
+                .9s
+                .7s
+                both;
+
+        }
+
+
+        @keyframes boxIn {
+
+            from {
+
+                transform:
+                    scale(.94)
+                    translateY(20px);
+
+            }
+
+            to {
+
+                transform:
+                    scale(1)
+                    translateY(0);
+
+            }
+
+        }
+
+
+        @keyframes fadeIn {
+
+            from { opacity: 0; }
+            to   { opacity: 1; }
+
+        }
+
+
+        /* back plates give the slab thickness */
+
+        .hero-box::before,
+        .hero-box::after {
+
+            content: "";
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            border-radius:
+                28px;
+
+            animation:
+                fadeIn .9s .7s both;
+
+            pointer-events:
+                none;
+
+        }
+
+
+        .hero-box::before {
+
+            background:
+                #050C33;
+
+            border:
+                1px solid
+                rgba(143,176,255,.2);
+
+            transform:
+                translateZ(-36px);
+
+            box-shadow:
+                0 50px 90px
+                rgba(0,0,0,.65);
+
+        }
+
+
+        .hero-box::after {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #14298A,
+                    #0A1440
+                );
+
+            border:
+                1px solid
+                rgba(65,105,225,.5);
+
+            transform:
+                translateZ(-18px);
+
+        }
+
+
+        /* front glass face + everything that must be clipped */
+
+        .hero-clip {
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            border-radius:
+                28px;
+
+            overflow:
+                hidden;
+
+            pointer-events:
+                none;
+
+            z-index:
+                0;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(22,50,150,.66),
+                    rgba(8,18,64,.86)
+                );
+
+            backdrop-filter:
+                blur(14px);
+
+            border:
+                1px solid
+                rgba(143,176,255,.4);
+
+            box-shadow:
+
+                0 0 60px
+                rgba(65,105,225,.3),
+
+                inset 0 0 60px
+                rgba(143,176,255,.10);
+
+            animation:
+                fadeIn
+                .9s
+                .7s
+                both;
+
+        }
+
+
+        /* =========================================
+           HERO GLOW
+        ========================================= */
+
+        .hero-clip::after {
+
+            content: "";
+
+            position:
+                absolute;
+
+            width:
+                280px;
+
+            height:
+                280px;
+
+            left:
+                50%;
+
+            top:
+                50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            border-radius:
+                50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(65,105,225,.38),
+                    rgba(65,105,225,.14),
+                    transparent 70%
+                );
+
+            filter:
+                blur(20px);
+
+            animation:
+                heroGlow
+                4s
+                ease-in-out
+                infinite;
+
+            pointer-events:
+                none;
+
+            z-index:
+                1;
+
+        }
+
+
+        @keyframes heroGlow {
+
+            0%,100% {
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(.8);
+
+                opacity:
+                    .5;
+
+            }
+
+            50% {
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(1.25);
+
+                opacity:
+                    .9;
+
+            }
+
+        }
+
+
+        /* =========================================
+           SHINE
+        ========================================= */
+
+        .hero-clip::before {
+
+            content: "";
+
+            position:
+                absolute;
+
+            top:
+                0;
+
+            left:
+                -100%;
+
+            width:
+                45%;
+
+            height:
+                100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(143,176,255,.32),
+                    transparent
+                );
+
+            transform:
+                skewX(-20deg);
+
+            animation:
+                shine
+                5s
+                2s
+                infinite;
+
+            z-index:
+                10;
+
+            pointer-events:
+                none;
+
+        }
+
+
+        @keyframes shine {
+
+            0% {
+                left:
+                    -100%;
+            }
+
+            20% {
+                left:
+                    130%;
+            }
+
+            100% {
+                left:
+                    130%;
+            }
+
+        }
+
+
+        /* =========================================
+           HERO PARTICLES
+        ========================================= */
+
+        .hero-particles {
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            z-index:
+                2;
+
+            pointer-events:
+                none;
+
+            overflow:
+                hidden;
+
+        }
+
+
+        .hero-particle {
+
+            position:
+                absolute;
+
+            width:
+                4px;
+
+            height:
+                4px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(143,176,255,.7);
+
+            box-shadow:
+                0 0 10px
+                rgba(143,176,255,.8);
+
+            animation:
+                heroParticleFloat
+                linear
+                infinite;
+
+        }
+
+
+        .hero-particle:nth-child(1) {
+
+            left: 10%;
+            bottom: -10px;
+
+            animation-duration: 5s;
+            animation-delay: .2s;
+
+        }
+
+
+        .hero-particle:nth-child(2) {
+
+            left: 20%;
+            bottom: -10px;
+
+            animation-duration: 7s;
+            animation-delay: 1s;
+
+        }
+
+
+        .hero-particle:nth-child(3) {
+
+            left: 33%;
+            bottom: -10px;
+
+            animation-duration: 6s;
+            animation-delay: 2s;
+
+        }
+
+
+        .hero-particle:nth-child(4) {
+
+            left: 48%;
+            bottom: -10px;
+
+            animation-duration: 8s;
+            animation-delay: .5s;
+
+        }
+
+
+        .hero-particle:nth-child(5) {
+
+            left: 62%;
+            bottom: -10px;
+
+            animation-duration: 5.5s;
+            animation-delay: 1.5s;
+
+        }
+
+
+        .hero-particle:nth-child(6) {
+
+            left: 76%;
+            bottom: -10px;
+
+            animation-duration: 7.5s;
+            animation-delay: 2.5s;
+
+        }
+
+
+        .hero-particle:nth-child(7) {
+
+            left: 88%;
+            bottom: -10px;
+
+            animation-duration: 6.5s;
+            animation-delay: 1s;
+
+        }
+
+
+        @keyframes heroParticleFloat {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    scale(.3);
+
+                opacity:
+                    0;
+
+            }
+
+            20% {
+                opacity:
+                    .8;
+            }
+
+            70% {
+                opacity:
+                    .6;
+            }
+
+            100% {
+
+                transform:
+                    translateY(-420px)
+                    scale(1.3);
+
+                opacity:
+                    0;
+
+            }
+
+        }
+
+
+        /* =========================================
+           ROBOT
+        ========================================= */
+
+        .robot-opener {
+
+            position:
+                absolute;
+
+            left:
+                50%;
+
+            top:
+                50%;
+
+            width:
+                120px;
+
+            height:
+                120px;
+
+            transform:
+                translate(-50%,-50%)
+                scale(.35);
+
+            z-index:
+                30;
+
+            pointer-events:
+                none;
+
+            animation:
+                robotOpen
+                2.2s
+                cubic-bezier(.16,1,.3,1)
+                .15s
+                forwards;
+
+        }
+
+
+        .robot-opener::before {
+
+            content: "";
+
+            position:
+                absolute;
+
+            width:
+                150px;
+
+            height:
+                150px;
+
+            left:
+                50%;
+
+            top:
+                50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            border-radius:
+                50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(65,105,225,.6),
+                    transparent 70%
+                );
+
+            filter:
+                blur(12px);
+
+            animation:
+                robotGlow
+                1.8s
+                ease-in-out
+                infinite;
+
+        }
+
+
+        @keyframes robotGlow {
+
+            0%,100% {
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(.7);
+
+                opacity:
+                    .5;
+
+            }
+
+            50% {
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(1.2);
+
+                opacity:
+                    1;
+
+            }
+
+        }
+
+
+        .robot-head {
+
+            position:
+                absolute;
+
+            width:
+                58px;
+
+            height:
+                45px;
+
+            left:
+                31px;
+
+            top:
+                15px;
+
+            border-radius:
+                15px 15px 12px 12px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #BFD0FF
+                );
+
+            border:
+                2px solid
+                rgba(65,105,225,.7);
+
+            box-shadow:
+                0 0 22px
+                rgba(65,105,225,.6);
+
+        }
+
+
+        .robot-eye {
+
+            position:
+                absolute;
+
+            width:
+                9px;
+
+            height:
+                9px;
+
+            top:
+                17px;
+
+            border-radius:
+                50%;
+
+            background:
+                #4169E1;
+
+            box-shadow:
+                0 0 12px
+                rgba(65,105,225,.9);
+
+            animation:
+                robotEyes
+                1.4s
+                ease-in-out
+                infinite;
+
+        }
+
+
+        .robot-eye.left {
+            left: 13px;
+        }
+
+
+        .robot-eye.right {
+            right: 13px;
+        }
+
+
+        @keyframes robotEyes {
+
+            0%,45%,100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .2;
+            }
+
+        }
+
+
+        .robot-antenna {
+
+            position:
+                absolute;
+
+            width:
+                3px;
+
+            height:
+                13px;
+
+            left:
+                59px;
+
+            top:
+                2px;
+
+            background:
+                #4169E1;
+
+        }
+
+
+        .robot-antenna::after {
+
+            content: "";
+
+            position:
+                absolute;
+
+            width:
+                7px;
+
+            height:
+                7px;
+
+            left:
+                -2px;
+
+            top:
+                -5px;
+
+            border-radius:
+                50%;
+
+            background:
+                #8FB0FF;
+
+            box-shadow:
+                0 0 12px
+                rgba(143,176,255,.95);
+
+            animation:
+                antennaPulse
+                .8s
+                infinite;
+
+        }
+
+
+        @keyframes antennaPulse {
+
+            50% {
+
+                transform:
+                    scale(1.5);
+
+                opacity:
+                    .5;
+
+            }
+
+        }
+
+
+        .robot-body {
+
+            position:
+                absolute;
+
+            width:
+                62px;
+
+            height:
+                48px;
+
+            left:
+                29px;
+
+            top:
+                60px;
+
+            border-radius:
+                12px 12px 16px 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #AFC4FF
+                );
+
+            border:
+                2px solid
+                rgba(65,105,225,.7);
+
+            box-shadow:
+                0 0 22px
+                rgba(65,105,225,.45);
+
+        }
+
+
+        .robot-body::after {
+
+            content:
+                "✦";
+
+            position:
+                absolute;
+
+            left:
+                50%;
+
+            top:
+                50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            color:
+                #4169E1;
+
+            font-size:
+                19px;
+
+            text-shadow:
+                0 0 10px
+                rgba(65,105,225,.6);
+
+        }
+
+
+        .robot-arm {
+
+            position:
+                absolute;
+
+            width:
+                12px;
+
+            height:
+                42px;
+
+            top:
+                63px;
+
+            border-radius:
+                10px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #AFC4FF,
+                    #ffffff
+                );
+
+            border:
+                2px solid
+                rgba(65,105,225,.6);
+
+            transform-origin:
+                top center;
+
+        }
+
+
+        .robot-arm.left {
+
+            left:
+                17px;
+
+            transform:
+                rotate(28deg);
+
+            animation:
+                leftArmOpen
+                1.4s
+                .7s
+                ease-out
+                forwards;
+
+        }
+
+
+        .robot-arm.right {
+
+            right:
+                17px;
+
+            transform:
+                rotate(-28deg);
+
+            animation:
+                rightArmOpen
+                1.4s
+                .7s
+                ease-out
+                forwards;
+
+        }
+
+
+        @keyframes leftArmOpen {
+
+            0% {
+                transform:
+                    rotate(0deg);
+            }
+
+            100% {
+                transform:
+                    rotate(65deg);
+            }
+
+        }
+
+
+        @keyframes rightArmOpen {
+
+            0% {
+                transform:
+                    rotate(0deg);
+            }
+
+            100% {
+                transform:
+                    rotate(-65deg);
+            }
+
+        }
+
+
+        @keyframes robotOpen {
+
+            0% {
+
+                opacity:
+                    0;
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(.15)
+                    translateY(40px);
+
+            }
+
+            25% {
+                opacity:
+                    1;
+            }
+
+            55% {
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(1.1)
+                    translateY(0);
+
+            }
+
+            75% {
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(1);
+
+            }
+
+            100% {
+
+                opacity:
+                    0;
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(.85)
+                    translateY(-20px);
+
+            }
+
+        }
+
+
+        /* =========================================
+           HERO OPENING PANELS
+        ========================================= */
+
+        .hero-open-left,
+        .hero-open-right {
+
+            position:
+                absolute;
+
+            top:
+                0;
+
+            width:
+                50%;
+
+            height:
+                100%;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #16308F,
+                    #0A1440
+                );
+
+            z-index:
+                25;
+
+            pointer-events:
+                none;
+
+            animation:
+                heroDoorOpen
+                1.8s
+                cubic-bezier(.16,1,.3,1)
+                .35s
+                forwards;
+
+        }
+
+
+        .hero-open-left {
+
+            left:
+                0;
+
+            border-radius:
+                28px 0 0 28px;
+
+            transform-origin:
+                left center;
+
+            --door-direction:
+                -110%;
+
+        }
+
+
+        .hero-open-right {
+
+            right:
+                0;
+
+            border-radius:
+                0 28px 28px 0;
+
+            transform-origin:
+                right center;
+
+            --door-direction:
+                110%;
+
+        }
+
+
+        @keyframes heroDoorOpen {
+
+            0% {
+
+                transform:
+                    translateX(0)
+                    scaleX(1);
+
+                opacity:
+                    1;
+
+            }
+
+            45% {
+                opacity:
+                    1;
+            }
+
+            100% {
+
+                transform:
+                    translateX(var(--door-direction))
+                    scaleX(.65);
+
+                opacity:
+                    0;
+
+            }
+
+        }
+
+
+        /* =========================================
+           HERO CONTENT  (each layer floats at a depth)
+        ========================================= */
+
+        .hero-logo {
+
+            width:
+                220px;
+
+            max-width:
+                65%;
+
+            height:
+                auto;
+
+            object-fit:
+                contain;
+
+            display:
+                block;
+
+            margin:
+                0 auto 10px;
+
+            position:
+                relative;
+
+            translate:
+                0 0 60px;
+
+            filter:
+                drop-shadow(
+                    0 0 18px
+                    rgba(143,176,255,.5)
+                );
+
+            animation:
+                logoReveal
+                1s
+                1.35s
+                both;
+
+        }
+
+
+        @keyframes logoReveal {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(-30px)
+                    scale(.75);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+            }
+
+        }
+
+
+        /* =========================================
+           BADGE
+        ========================================= */
+
+        .badge {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            padding:
+                9px 20px;
+
+            margin-bottom:
+                20px;
+
+            border-radius:
+                50px;
+
+            background:
+                rgba(143,176,255,.14);
+
+            border:
+                1px solid
+                rgba(143,176,255,.38);
+
+            color:
+                var(--sky);
+
+            font-size:
+                13px;
+
+            font-weight:
+                800;
+
+            position:
+                relative;
+
+            translate:
+                0 0 45px;
+
+            animation:
+                badgeIn
+                .8s
+                1.5s
+                both;
+
+        }
+
+
+        .badge-dot {
+
+            width:
+                8px;
+
+            height:
+                8px;
+
+            border-radius:
+                50%;
+
+            background:
+                #8FB0FF;
+
+            animation:
+                pulse
+                1.8s
+                infinite;
+
+        }
+
+
+        @keyframes pulse {
+
+            70% {
+
+                box-shadow:
+                    0 0 0 8px
+                    rgba(143,176,255,0);
+
+            }
+
+            100% {
+
+                box-shadow:
+                    0 0 0 0
+                    rgba(143,176,255,0);
+
+            }
+
+        }
+
+
+        @keyframes badgeIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    scale(.7);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    scale(1);
+
+            }
+
+        }
+
+
+        /* =========================================
+           HERO TITLE  (extruded 3D text)
+        ========================================= */
+
+        .hero h1 {
+
+            font-family:
+                'Playfair Display',
+                serif;
+
+            font-size:
+                clamp(
+                    36px,
+                    5.5vw,
+                    54px
+                );
+
+            line-height:
+                1.15;
+
+            color:
+                #ffffff;
+
+            margin-bottom:
+                18px;
+
+            position:
+                relative;
+
+            translate:
+                0 0 85px;
+
+            text-shadow:
+                0 2px 0 #2A4BC0,
+                0 4px 0 #1B3A9E,
+                0 6px 0 #142C7A,
+                0 8px 0 #0F2468,
+                0 18px 26px rgba(0,0,0,.55);
+
+            animation:
+                titleIn
+                .9s
+                1.6s
+                both;
+
+        }
+
+
+        .hero h1 span {
+
+            display:
+                block;
+
+            color:
+                var(--sky);
+
+            text-shadow:
+                0 2px 0 #2A4BC0,
+                0 4px 0 #1B3A9E,
+                0 6px 0 #142C7A,
+                0 8px 0 #0F2468,
+                0 18px 26px rgba(0,0,0,.55);
+
+        }
+
+
+        @keyframes titleIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(30px);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =========================================
+           TYPING
+        ========================================= */
+
+        .typing {
+
+            color:
+                var(--sky);
+
+            font-size:
+                17px;
+
+            font-weight:
+                800;
+
+            min-height:
+                30px;
+
+            margin-bottom:
+                12px;
+
+            position:
+                relative;
+
+            translate:
+                0 0 35px;
+
+            animation:
+                fadeUp
+                .8s
+                1.7s
+                both;
+
+        }
+
+
+        .cursor {
+
+            animation:
+                blink
+                .7s
+                infinite;
+
+        }
+
+
+        @keyframes blink {
+
+            50% {
+                opacity:
+                    0;
+            }
+
+        }
+
+
+        /* =========================================
+           HERO DESCRIPTION
+        ========================================= */
+
+        .hero p {
+
+            max-width:
+                620px;
+
+            margin:
+                auto auto 30px;
+
+            color:
+                #B8C8F0;
+
+            font-size:
+                15px;
+
+            line-height:
+                1.8;
+
+            position:
+                relative;
+
+            translate:
+                0 0 25px;
+
+            animation:
+                paraIn
+                .9s
+                1.8s
+                both;
+
+        }
+
+
+        @keyframes paraIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(20px);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =========================================
+           HERO BUTTONS  (3D, press down on click)
+        ========================================= */
+
+        .buttons {
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            align-items:
+                center;
+
+            flex-wrap:
+                nowrap;
+
+            gap:
+                18px;
+
+            position:
+                relative;
+
+            translate:
+                0 0 70px;
+
+            animation:
+                btnIn
+                .8s
+                1.95s
+                both;
+
+        }
+
+
+        @keyframes btnIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(25px);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        .buttons a {
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+            min-width:
+                190px;
+
+            padding:
+                15px 28px;
+
+            border-radius:
+                14px;
+
+            text-decoration:
+                none;
+
+            font-size:
+                14px;
+
+            font-weight:
+                800;
+
+            transition:
+                transform .15s ease,
+                box-shadow .15s ease,
+                background .25s ease;
+
+        }
+
+
+        /* =========================================
+           GET STARTED
+        ========================================= */
+
+        .get-started {
+
+            color:
+                white;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #5B82F0,
+                    #4169E1
+                );
+
+            box-shadow:
+                0 6px 0 #1B3A9E,
+                0 16px 30px rgba(65,105,225,.5);
+
+        }
+
+
+        .get-started:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 9px 0 #1B3A9E,
+                0 22px 36px rgba(65,105,225,.6);
+
+        }
+
+
+        .get-started:active {
+
+            transform:
+                translateY(5px);
+
+            box-shadow:
+                0 1px 0 #1B3A9E,
+                0 6px 12px rgba(65,105,225,.4);
+
+        }
+
+
+        /* =========================================
+           LOGIN BUTTON
+        ========================================= */
+
+        .login-hero-btn {
+
+            color:
+                white;
+
+            background:
+                rgba(143,176,255,.1);
+
+            border:
+                2px solid
+                rgba(143,176,255,.55);
+
+            box-shadow:
+                0 6px 0 #0A1440,
+                0 16px 28px rgba(0,0,0,.4);
+
+        }
+
+
+        .login-hero-btn:hover {
+
+            transform:
+                translateY(-3px);
+
+            background:
+                rgba(143,176,255,.22);
+
+            border-color:
+                var(--sky);
+
+            box-shadow:
+                0 9px 0 #0A1440,
+                0 22px 34px rgba(0,0,0,.45);
+
+        }
+
+
+        .login-hero-btn:active {
+
+            transform:
+                translateY(5px);
+
+            box-shadow:
+                0 1px 0 #0A1440,
+                0 6px 12px rgba(0,0,0,.35);
+
+        }
+
+
+        /* =========================================
+           RIPPLE
+        ========================================= */
+
+        .ripple {
+
+            position:
+                absolute;
+
+            width:
+                10px;
+
+            height:
+                10px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(255,255,255,.45);
+
+            transform:
+                scale(0);
+
+            animation:
+                ripple
+                .6s
+                linear;
+
+            pointer-events:
+                none;
+
+        }
+
+
+        @keyframes ripple {
+
+            to {
+
+                transform:
+                    scale(25);
+
+                opacity:
+                    0;
+
+            }
+
+        }
+
+
+        /* =========================================
+           3D TILT CARDS  (shared)
+        ========================================= */
+
+        [data-tilt] {
+
+            position:
+                relative;
+
+            transform-style:
+                preserve-3d;
+
+            transition:
+                transform .2s ease-out,
+                box-shadow .3s ease,
+                border-color .3s ease;
+
+            will-change:
+                transform;
+
+        }
+
+
+        [data-tilt]::after {
+
+            content: "";
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            border-radius:
+                inherit;
+
+            background:
+                radial-gradient(
+                    circle at var(--mx, 50%) var(--my, 50%),
+                    rgba(143,176,255,.24),
+                    transparent 55%
+                );
+
+            opacity:
+                0;
+
+            transition:
+                opacity .3s ease;
+
+            pointer-events:
+                none;
+
+        }
+
+
+        [data-tilt]:hover::after {
+
+            opacity:
+                1;
+
+        }
+
+
+        /* scroll reveal: cards flip up into place */
+
+        [data-reveal] {
+
+            opacity:
+                0;
+
+        }
+
+
+        [data-reveal].show {
+
+            opacity:
+                1;
+
+            animation:
+                flipIn
+                .9s
+                cubic-bezier(.16,1,.3,1)
+                backwards;
+
+        }
+
+
+        @keyframes flipIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    perspective(900px)
+                    rotateX(40deg)
+                    translateY(70px);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    perspective(900px)
+                    rotateX(0)
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =========================================
+           ROLE LOGIN SECTION
+        ========================================= */
+
+        .login-roles {
+
+            position:
+                relative;
+
+            z-index:
+                5;
+
+            padding:
+                90px 7% 80px;
+
+            scroll-margin-top:
+                70px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(65,105,225,.14),
+                    rgba(6,13,46,0)
+                );
+
+        }
+
+
+        .section-title {
+
+            text-align:
+                center;
+
+            margin-bottom:
+                50px;
+
+        }
+
+
+        .section-title h2 {
+
+            font-family:
+                'Playfair Display',
+                serif;
+
+            font-size:
+                38px;
+
+            color:
+                #ffffff;
+
+            margin-bottom:
+                10px;
+
+            text-shadow:
+                0 2px 0 #1B3A9E,
+                0 4px 0 #142C7A,
+                0 12px 20px rgba(0,0,0,.45);
+
+        }
+
+
+        .section-title p {
+
+            color:
+                var(--muted-dark);
+
+            font-size:
+                14px;
+
+        }
+
+
+        .login-role-grid {
+
+            max-width:
+                1050px;
+
+            margin:
+                auto;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap:
+                26px;
+
+            perspective:
+                1200px;
+
+        }
+
+
+        .login-role-card {
+
+            display:
+                block;
+
+            text-align:
+                center;
+
+            padding:
+                32px 25px;
+
+            border-radius:
+                20px;
+
+            background:
+                linear-gradient(
+                    160deg,
+                    rgba(30,60,170,.42),
+                    rgba(8,18,64,.78)
+                );
+
+            border:
+                1px solid
+                rgba(143,176,255,.28);
+
+            box-shadow:
+                0 3px 0 rgba(143,176,255,.18),
+                0 24px 50px rgba(0,0,0,.45);
+
+            text-decoration:
+                none;
+
+        }
+
+
+        .login-role-card:hover {
+
+            border-color:
+                rgba(143,176,255,.65);
+
+            box-shadow:
+                0 3px 0 rgba(143,176,255,.3),
+                0 40px 70px rgba(0,0,0,.6),
+                0 0 40px rgba(65,105,225,.35);
+
+        }
+
+
+        .login-role-icon {
+
+            width:
+                68px;
+
+            height:
+                68px;
+
+            margin:
+                0 auto 18px;
+
+            border-radius:
+                18px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #BFD0FF
+                );
+
+            font-size:
+                29px;
+
+            translate:
+                0 0 55px;
+
+            box-shadow:
+                inset 0 -4px 0 #8FB0FF,
+                0 8px 0 #1B3A9E,
+                0 18px 26px rgba(65,105,225,.5);
+
+        }
+
+
+        .login-role-card h3 {
+
+            color:
+                #ffffff;
+
+            font-size:
+                19px;
+
+            margin-bottom:
+                10px;
+
+            translate:
+                0 0 34px;
+
+        }
+
+
+        .login-role-card p {
+
+            color:
+                var(--muted-dark);
+
+            font-size:
+                13px;
+
+            line-height:
+                1.7;
+
+            margin-bottom:
+                20px;
+
+            translate:
+                0 0 20px;
+
+        }
+
+
+        .login-role-card span {
+
+            display:
+                inline-block;
+
+            padding:
+                10px 18px;
+
+            border-radius:
+                10px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #5B82F0,
+                    #4169E1
+                );
+
+            color:
+                white;
+
+            font-size:
+                12px;
+
+            font-weight:
+                700;
+
+            translate:
+                0 0 44px;
+
+            box-shadow:
+                0 4px 0 #1B3A9E,
+                0 10px 16px rgba(65,105,225,.45);
+
+        }
+
+
+        /* =========================================
+           POWERFUL FEATURES
+        ========================================= */
+
+        .features {
+
+            position:
+                relative;
+
+            z-index:
+                5;
+
+            padding:
+                80px 7% 70px;
+
+            scroll-margin-top:
+                70px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(6,13,46,0),
+                    rgba(65,105,225,.12)
+                );
+
+        }
+
+
+        .feature-grid {
+
+            max-width:
+                1100px;
+
+            margin:
+                auto;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap:
+                26px;
+
+            perspective:
+                1200px;
+
+        }
+
+
+        .feature-card {
+
+            padding:
+                30px;
+
+            border-radius:
+                20px;
+
+            background:
+                linear-gradient(
+                    160deg,
+                    rgba(30,60,170,.42),
+                    rgba(8,18,64,.78)
+                );
+
+            border:
+                1px solid
+                rgba(143,176,255,.28);
+
+            box-shadow:
+                0 3px 0 rgba(143,176,255,.18),
+                0 24px 50px rgba(0,0,0,.45);
+
+            cursor:
+                default;
+
+        }
+
+
+        .feature-card:hover {
+
+            border-color:
+                rgba(143,176,255,.65);
+
+            box-shadow:
+                0 3px 0 rgba(143,176,255,.3),
+                0 40px 70px rgba(0,0,0,.6),
+                0 0 40px rgba(65,105,225,.35);
+
+        }
+
+
+        .feature-icon {
+
+            width:
+                58px;
+
+            height:
+                58px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #BFD0FF
+                );
+
+            font-size:
+                26px;
+
+            margin-bottom:
+                20px;
+
+            translate:
+                0 0 55px;
+
+            box-shadow:
+                inset 0 -4px 0 #8FB0FF,
+                0 7px 0 #1B3A9E,
+                0 16px 24px rgba(65,105,225,.5);
+
+        }
+
+
+        .feature-card h3 {
+
+            color:
+                #ffffff;
+
+            margin-bottom:
+                10px;
+
+            font-size:
+                18px;
+
+            translate:
+                0 0 34px;
+
+        }
+
+
+        .feature-card p {
+
+            color:
+                var(--muted-dark);
+
+            font-size:
+                13px;
+
+            line-height:
+                1.7;
+
+            translate:
+                0 0 18px;
+
+        }
+
+
+        body.light .features {
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(255,255,255,0),
+                    rgba(65,105,225,.08)
+                );
+
+        }
+
+
+        body.light .feature-card {
+
+            background:
+                white;
+
+            border-color:
+                #D6E0FA;
+
+            box-shadow:
+                0 3px 0 #D6E0FA,
+                0 22px 44px rgba(65,105,225,.2);
+
+        }
+
+
+        body.light .feature-card:hover {
+
+            border-color:
+                var(--royal);
+
+            box-shadow:
+                0 3px 0 #BFD0FF,
+                0 36px 60px rgba(65,105,225,.3);
+
+        }
+
+
+        body.light .feature-icon {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #EAF0FF,
+                    #C9D8FF
+                );
+
+        }
+
+
+        body.light .feature-card h3 {
+
+            color:
+                var(--ink);
+
+        }
+
+
+        body.light .feature-card p {
+
+            color:
+                #5F6C8C;
+
+        }
+
+
+        @media(max-width:900px) {
+
+            .feature-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+
+            }
+
+        }
+
+
+        @media(max-width:640px) {
+
+            .feature-grid {
+
+                grid-template-columns:
+                    1fr;
+
+                max-width:
+                    430px;
+
+            }
+
+        }
+
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        .stats {
+
+            position:
+                relative;
+
+            z-index:
+                5;
+
+            padding:
+                60px 7%;
+
+        }
+
+
+        .stats-container {
+
+            max-width:
+                1000px;
+
+            margin:
+                auto;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap:
+                24px;
+
+            perspective:
+                1200px;
+
+        }
+
+
+        .stat {
+
+            text-align:
+                center;
+
+            padding:
+                30px;
+
+            border-radius:
+                20px;
+
+            background:
+                linear-gradient(
+                    160deg,
+                    rgba(65,105,225,.2),
+                    rgba(8,18,64,.7)
+                );
+
+            border:
+                1px solid
+                rgba(143,176,255,.25);
+
+            box-shadow:
+                0 3px 0 rgba(143,176,255,.16),
+                0 20px 40px rgba(0,0,0,.4);
+
+        }
+
+
+        .stat-number {
+
+            font-family:
+                'Playfair Display',
+                serif;
+
+            font-size:
+                40px;
+
+            color:
+                #ffffff;
+
+            font-weight:
+                800;
+
+            translate:
+                0 0 45px;
+
+            text-shadow:
+                0 2px 0 #2A4BC0,
+                0 4px 0 #1B3A9E,
+                0 6px 0 #142C7A,
+                0 14px 20px rgba(0,0,0,.5);
+
+        }
+
+
+        .stat-label {
+
+            color:
+                var(--muted-dark);
+
+            font-size:
+                13px;
+
+            margin-top:
+                5px;
+
+            translate:
+                0 0 20px;
+
+        }
+
+
+        /* =========================================
+           TOAST
+        ========================================= */
+
+        .toast {
+
+            position:
+                fixed;
+
+            right:
+                25px;
+
+            bottom:
+                25px;
+
+            min-width:
+                260px;
+
+            padding:
+                15px 20px;
+
+            border-radius:
+                14px;
+
+            background:
+                rgba(6,13,46,.96);
+
+            border:
+                1px solid
+                rgba(143,176,255,.3);
+
+            color:
+                var(--ice);
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,.5);
+
+            transform:
+                translateX(130%);
+
+            transition:
+                .4s ease;
+
+            z-index:
+                1000;
+
+        }
+
+
+        .toast.show {
+
+            transform:
+                translateX(0);
+
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            text-align:
+                center;
+
+            padding:
+                30px;
+
+            color:
+                #8FA6DE;
+
+            font-size:
+                13px;
+
+            position:
+                relative;
+
+            z-index:
+                5;
+
+        }
+
+
+        /* =========================================
+           LIGHT THEME  (White + Royal Blue)
+        ========================================= */
+
+        body.light {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #DCE6FF
+                );
+
+            background-attachment: fixed;
+
+            color:
+                var(--text);
+
+        }
+
+
+        body.light nav {
+
+            background:
+                rgba(255,255,255,.9);
+
+            border-bottom:
+                1px solid
+                #D6E0FA;
+
+            box-shadow:
+                0 4px 20px
+                rgba(65,105,225,.12);
+
+        }
+
+
+        body.light .nav-links > a,
+        body.light .nav-login-btn {
+
+            color:
+                var(--royal-deep);
+
+        }
+
+
+        body.light .nav-links > a::after {
+
+            background:
+                var(--royal);
+
+        }
+
+
+        body.light .nav-login-btn:hover {
+
+            color:
+                var(--royal);
+
+        }
+
+
+        body.light .theme-btn {
+
+            color:
+                var(--royal-deep);
+
+            background:
+                rgba(65,105,225,.1);
+
+            border-color:
+                #BFD0FF;
+
+        }
+
+
+        body.light .login-menu {
+
+            background:
+                rgba(255,255,255,.98);
+
+            border-color:
+                #D6E0FA;
+
+            box-shadow:
+                0 20px 50px
+                rgba(65,105,225,.22);
+
+        }
+
+
+        body.light .login-menu a {
+
+            color:
+                var(--royal-deep);
+
+        }
+
+
+        body.light .login-menu a:hover {
+
+            background:
+                #EAF0FF;
+
+        }
+
+
+        body.light .login-menu-icon {
+
+            background:
+                #EAF0FF;
+
+        }
+
+
+        body.light .login-menu-text strong {
+
+            color:
+                var(--royal-deep);
+
+        }
+
+
+        body.light .login-menu-text small {
+
+            color:
+                #5F6C8C;
+
+        }
+
+
+        body.light .hero-clip {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.94),
+                    rgba(226,236,255,.9)
+                );
+
+            border-color:
+                #BFD0FF;
+
+            box-shadow:
+                0 0 50px
+                rgba(65,105,225,.2);
+
+        }
+
+
+        body.light .hero-box::before {
+
+            background:
+                #AFC4F5;
+
+            box-shadow:
+                0 40px 70px
+                rgba(65,105,225,.35);
+
+        }
+
+
+        body.light .hero-box::after {
+
+            background:
+                #C9D8FF;
+
+            border-color:
+                #9DB5F5;
+
+        }
+
+
+        body.light .hero-open-left,
+        body.light .hero-open-right {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #E6EEFF,
+                    #C9D8FF
+                );
+
+        }
+
+
+        body.light .hero h1 {
+
+            color:
+                var(--ink);
+
+            text-shadow:
+                0 2px 0 #C9D8FF,
+                0 4px 0 #AFC4F5,
+                0 14px 20px rgba(27,58,158,.25);
+
+        }
+
+
+        body.light .hero h1 span {
+
+            color:
+                var(--royal);
+
+            text-shadow:
+                0 2px 0 #C9D8FF,
+                0 4px 0 #AFC4F5,
+                0 14px 20px rgba(27,58,158,.25);
+
+        }
+
+
+        body.light .hero p {
+
+            color:
+                #4A5878;
+
+        }
+
+
+        body.light .typing {
+
+            color:
+                var(--royal);
+
+        }
+
+
+        body.light .badge {
+
+            background:
+                rgba(65,105,225,.1);
+
+            border-color:
+                rgba(65,105,225,.3);
+
+            color:
+                var(--royal-dark);
+
+        }
+
+
+        body.light .badge-dot {
+
+            background:
+                var(--royal);
+
+        }
+
+
+        body.light .hero-logo {
+
+            filter:
+                drop-shadow(
+                    0 8px 18px
+                    rgba(65,105,225,.3)
+                );
+
+        }
+
+
+        body.light .login-hero-btn {
+
+            color:
+                var(--royal-dark);
+
+            background:
+                white;
+
+            border-color:
+                var(--royal);
+
+            box-shadow:
+                0 6px 0 #9DB5F5,
+                0 16px 28px rgba(65,105,225,.25);
+
+        }
+
+
+        body.light .login-hero-btn:hover {
+
+            background:
+                #EAF0FF;
+
+            box-shadow:
+                0 9px 0 #9DB5F5,
+                0 22px 34px rgba(65,105,225,.3);
+
+        }
+
+
+        body.light .login-hero-btn:active {
+
+            box-shadow:
+                0 1px 0 #9DB5F5;
+
+        }
+
+
+        body.light .hero-floor {
+
+            background-image:
+
+                linear-gradient(
+                    rgba(65,105,225,.28) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(65,105,225,.28) 1px,
+                    transparent 1px
+                );
+
+        }
+
+
+        body.light .orbit.o1 {
+
+            border-color:
+                rgba(65,105,225,.55);
+
+            box-shadow:
+                0 0 30px rgba(65,105,225,.2);
+
+        }
+
+
+        body.light .orbit.o2 {
+
+            border-color:
+                rgba(65,105,225,.7);
+
+        }
+
+
+        body.light .cube i {
+
+            border-color:
+                rgba(65,105,225,.6);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(65,105,225,.28),
+                    rgba(65,105,225,.05)
+                );
+
+        }
+
+
+        body.light .login-roles {
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(65,105,225,.08),
+                    rgba(255,255,255,0)
+                );
+
+        }
+
+
+        body.light .section-title h2 {
+
+            color:
+                var(--ink);
+
+            text-shadow:
+                0 2px 0 #C9D8FF,
+                0 10px 16px rgba(27,58,158,.2);
+
+        }
+
+
+        body.light .section-title p {
+
+            color:
+                #5F6C8C;
+
+        }
+
+
+        body.light .login-role-card,
+        body.light .stat {
+
+            background:
+                white;
+
+            border-color:
+                #D6E0FA;
+
+            box-shadow:
+                0 3px 0 #D6E0FA,
+                0 22px 44px rgba(65,105,225,.2);
+
+        }
+
+
+        body.light .login-role-card:hover {
+
+            border-color:
+                var(--royal);
+
+            box-shadow:
+                0 3px 0 #BFD0FF,
+                0 36px 60px rgba(65,105,225,.3);
+
+        }
+
+
+        body.light .login-role-card h3 {
+
+            color:
+                var(--ink);
+
+        }
+
+
+        body.light .login-role-card p,
+        body.light .stat-label {
+
+            color:
+                #5F6C8C;
+
+        }
+
+
+        body.light .login-role-icon {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #EAF0FF,
+                    #C9D8FF
+                );
+
+        }
+
+
+        body.light .stat-number {
+
+            color:
+                var(--royal-deep);
+
+            text-shadow:
+                0 2px 0 #C9D8FF,
+                0 4px 0 #AFC4F5,
+                0 12px 16px rgba(27,58,158,.2);
+
+        }
+
+
+        body.light .orb {
+
+            opacity:
+                .14;
+
+        }
+
+
+        body.light .particle {
+
+            background:
+                rgba(65,105,225,.5);
+
+            box-shadow:
+                0 0 8px
+                rgba(65,105,225,.5);
+
+        }
+
+
+        body.light footer {
+
+            color:
+                #5F6C8C;
+
+        }
+
+
+        /* =========================================
+           FADE UP
+        ========================================= */
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(20px);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media(max-width:900px) {
+
+            .hero-cube {
+
+                display:
+                    none;
+
+            }
+
+        }
+
+
+        @media(max-width:800px) {
+
+            nav {
+
+                padding:
+                    0 5%;
+
+            }
+
+
+            .nav-logo img {
+
+                width:
+                    170px;
+
+                height:
+                    54px;
+
+            }
+
+
+            .menu-btn {
+
+                display:
+                    block;
+
+            }
+
+
+            .nav-links {
+
+                position:
+                    absolute;
+
+                top:
+                    78px;
+
+                left:
+                    0;
+
+                right:
+                    0;
+
+                padding:
+                    20px;
+
+                display:
+                    none;
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    stretch;
+
+                gap:
+                    15px;
+
+                background:
+                    rgba(6,13,46,.97);
+
+                border-bottom:
+                    1px solid
+                    rgba(143,176,255,.15);
+
+            }
+
+
+            body.light .nav-links {
+
+                background:
+                    rgba(255,255,255,.98);
+
+            }
+
+
+            .nav-links.active {
+
+                display:
+                    flex;
+
+            }
+
+
+            .nav-links > a {
+
+                text-align:
+                    center;
+
+                padding:
+                    8px;
+
+            }
+
+
+            .login-wrapper {
+
+                width:
+                    100%;
+
+                text-align:
+                    center;
+
+            }
+
+
+            .nav-login-btn {
+
+                width:
+                    100%;
+
+            }
+
+
+            .login-menu {
+
+                position:
+                    static;
+
+                width:
+                    100%;
+
+                margin-top:
+                    8px;
+
+                display:
+                    none;
+
+                opacity:
+                    1;
+
+                visibility:
+                    visible;
+
+                transform:
+                    none;
+
+            }
+
+
+            .login-menu.active {
+
+                display:
+                    block;
+
+            }
+
+
+            .nav-register {
+
+                text-align:
+                    center;
+
+            }
+
+
+            .stats-container {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .login-role-grid {
+
+                grid-template-columns:
+                    1fr;
+
+                max-width:
+                    430px;
+
+            }
+
+
+            .hero-box {
+
+                padding:
+                    38px 25px 45px;
+
+            }
+
+
+            .hero-logo {
+
+                width:
+                    190px;
+
+            }
+
+
+            .buttons {
+
+                flex-direction:
+                    column;
+
+                flex-wrap:
+                    wrap;
+
+                align-items:
+                    center;
+
+            }
+
+
+            .buttons a {
+
+                width:
+                    100%;
+
+                max-width:
+                    300px;
+
+            }
+
+        }
+
+
+        @media(max-width:500px) {
+
+            .hero {
+
+                padding:
+                    35px 15px 110px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size:
+                    34px;
+
+            }
+
+
+            .hero p {
+
+                font-size:
+                    14px;
+
+            }
+
+
+            .typing {
+
+                font-size:
+                    15px;
+
+            }
+
+
+            .hero-logo {
+
+                width:
+                    170px;
+
+            }
+
+
+            .section-title h2 {
+
+                font-size:
+                    30px;
+
+            }
+
+
+            .nav-logo img {
+
+                width:
+                    150px;
+
+            }
+
+
+            .robot-opener {
+
+                transform:
+                    translate(-50%,-50%)
+                    scale(.8);
+
+            }
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                animation:
+                    none !important;
+
+                transition:
+                    none !important;
+
+            }
+
+            [data-reveal] {
+
+                opacity:
+                    1;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         BACKGROUND PARTICLES
+    ========================================== -->
+
+    <div id="particles"></div>
+
+
+    <!-- =========================================
+         FLOATING ORBS
+    ========================================== -->
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <nav>
+
+
+        <a
+            href="{{ url_for('index') }}"
+            class="nav-logo">
+
+            <img
+                src="{{ url_for('static', filename='images/qgen-logo.png') }}"
+                alt="QGEN-AI Logo">
+
+        </a>
+
+
+        <div
+            class="menu-btn"
+            onclick="toggleMenu()">
+
+            ☰
+
+        </div>
+
+
+        <div
+            class="nav-links"
+            id="navLinks">
+
+
+            <a href="{{ url_for('index') }}">
+                Home
+            </a>
+
+
+            <a href="#features">
+                Features
+            </a>
+
+
+            <!-- ROLE BASED LOGIN -->
+
+            <div class="login-wrapper">
+
+
+                <button
+                    class="nav-login-btn"
+                    onclick="toggleLoginMenu()">
+
+                    Login ▾
+
+                </button>
+
+
+                <div
+                    class="login-menu"
+                    id="loginMenu">
+
+
+                    <a
+                        href="{{ url_for('faculty_login') }}">
+
+                        <div class="login-menu-icon">
+                            👩‍🏫
+                        </div>
+
+                        <div class="login-menu-text">
+
+                            <strong>
+                                Faculty
+                            </strong>
+
+                            <small>
+                                Faculty Portal
+                            </small>
+
+                        </div>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('student_login') }}">
+
+                        <div class="login-menu-icon">
+                            🎓
+                        </div>
+
+                        <div class="login-menu-text">
+
+                            <strong>
+                                Student
+                            </strong>
+
+                            <small>
+                                Student Portal
+                            </small>
+
+                        </div>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('admin_login') }}">
+
+                        <div class="login-menu-icon">
+                            ⚙️
+                        </div>
+
+                        <div class="login-menu-text">
+
+                            <strong>
+                                Admin
+                            </strong>
+
+                            <small>
+                                Administration
+                            </small>
+
+                        </div>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER -->
+
+            <a
+                href="{{ url_for('register') }}"
+                class="nav-register">
+
+                Get Started
+
+            </a>
+
+
+            <!-- THEME -->
+
+            <button
+                class="theme-btn"
+                onclick="toggleTheme()"
+                title="Toggle theme">
+
+                🌙
+
+            </button>
+
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero" id="hero">
+
+
+        <!-- 3D FLOOR + CUBES -->
+
+        <div class="hero-floor"></div>
+
+        <div class="hero-cube hc1"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="hero-cube hc2"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="hero-cube hc3"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+
+        <div
+            class="hero-stage"
+            id="heroStage">
+
+
+            <!-- ORBIT RINGS -->
+
+            <div class="orbit o1"></div>
+            <div class="orbit o2"></div>
+
+
+            <div
+                class="hero-box"
+                id="heroCard">
+
+
+                <!-- GLASS FACE (clips particles, robot, panels) -->
+
+                <div class="hero-clip">
+
+
+                    <!-- HERO PARTICLES -->
+
+                    <div class="hero-particles">
+
+                        <span class="hero-particle"></span>
+                        <span class="hero-particle"></span>
+                        <span class="hero-particle"></span>
+                        <span class="hero-particle"></span>
+                        <span class="hero-particle"></span>
+                        <span class="hero-particle"></span>
+                        <span class="hero-particle"></span>
+
+                    </div>
+
+
+                    <!-- ROBOT -->
+
+                    <div class="robot-opener">
+
+                        <div class="robot-antenna"></div>
+
+
+                        <div class="robot-head">
+
+                            <span class="robot-eye left"></span>
+
+                            <span class="robot-eye right"></span>
+
+                        </div>
+
+
+                        <div class="robot-body"></div>
+
+
+                        <div class="robot-arm left"></div>
+
+                        <div class="robot-arm right"></div>
+
+                    </div>
+
+
+                    <!-- OPENING PANELS -->
+
+                    <div class="hero-open-left"></div>
+
+                    <div class="hero-open-right"></div>
+
+
+                </div>
+
+
+                <!-- LOGO -->
+
+                <img
+                    class="hero-logo"
+                    src="{{ url_for('static', filename='images/qgen-logo-old.png') }}"
+                    alt="QGEN-AI AI Question Paper Generator">
+
+
+                <!-- BADGE -->
+
+                <div class="badge">
+
+                    <span class="badge-dot"></span>
+
+                    ✦ AI Powered Education System
+
+                </div>
+
+
+                <!-- TITLE -->
+
+                <h1>
+
+                    AI Powered
+
+                    <span>
+                        Question Paper Generator
+                    </span>
+
+                </h1>
+
+
+                <!-- TYPING -->
+
+                <div class="typing">
+
+                    <span id="typingText"></span>
+
+                    <span class="cursor">
+                        |
+                    </span>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <p>
+
+                    Generate structured and syllabus-based
+                    question papers using an intelligent system.
+                    Faculty can upload syllabus documents,
+                    choose patterns and create papers in seconds.
+
+                </p>
+
+
+                <!-- BUTTONS -->
+
+                <div class="buttons">
+
+
+                    <!-- REGISTER -->
+
+                    <a
+                        class="get-started ripple-btn"
+                        href="{{ url_for('register') }}">
+
+                        🚀 Get Started
+
+                    </a>
+
+
+                    <!-- ROLE LOGIN -->
+
+                    <a
+                        class="login-hero-btn ripple-btn"
+                        href="#login-roles"
+                        onclick="openLoginRoles(event)">
+
+                        🔐 Login
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         ROLE BASED LOGIN
+    ========================================== -->
+
+    <section
+        class="login-roles"
+        id="login-roles">
+
+
+        <div class="section-title">
+
+            <h2>
+                Choose Your Login
+            </h2>
+
+            <p>
+                Select your role to continue to QGEN-AI.
+            </p>
+
+        </div>
+
+
+        <div class="login-role-grid">
+
+
+            <!-- FACULTY -->
+
+            <a
+                href="{{ url_for('faculty_login') }}"
+                class="login-role-card"
+                data-tilt
+                data-reveal>
+
+
+                <div class="login-role-icon">
+                    👩‍🏫
+                </div>
+
+
+                <h3>
+                    Faculty
+                </h3>
+
+
+                <p>
+
+                    Generate question papers,
+                    manage syllabus and
+                    academic content.
+
+                </p>
+
+
+                <span>
+                    Faculty Login →
+                </span>
+
+
+            </a>
+
+
+            <!-- STUDENT -->
+
+            <a
+                href="{{ url_for('student_login') }}"
+                class="login-role-card"
+                data-tilt
+                data-reveal>
+
+
+                <div class="login-role-icon">
+                    🎓
+                </div>
+
+
+                <h3>
+                    Student
+                </h3>
+
+
+                <p>
+
+                    Access subjects,
+                    question banks and
+                    academic resources.
+
+                </p>
+
+
+                <span>
+                    Student Login →
+                </span>
+
+
+            </a>
+
+
+            <!-- ADMIN -->
+
+            <a
+                href="{{ url_for('admin_login') }}"
+                class="login-role-card"
+                data-tilt
+                data-reveal>
+
+
+                <div class="login-role-icon">
+                    ⚙️
+                </div>
+
+
+                <h3>
+                    Admin
+                </h3>
+
+
+                <p>
+
+                    Manage faculty,
+                    syllabus, question papers
+                    and system data.
+
+                </p>
+
+
+                <span>
+                    Admin Login →
+                </span>
+
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FEATURES
+    ========================================== -->
+
+    <section
+        class="features"
+        id="features">
+
+
+        <div class="section-title">
+
+            <h2>
+                Powerful Features
+            </h2>
+
+            <p>
+                Everything you need to create question papers faster
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+
+            <div class="feature-card" data-tilt data-reveal>
+
+                <div class="feature-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    AI Question Generation
+                </h3>
+
+                <p>
+
+                    Generate meaningful questions
+                    based on syllabus content and
+                    selected patterns.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-card" data-tilt data-reveal>
+
+                <div class="feature-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Syllabus Based
+                </h3>
+
+                <p>
+
+                    Upload syllabus documents and
+                    generate questions aligned with
+                    academic requirements.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-card" data-tilt data-reveal>
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    Fast Generation
+                </h3>
+
+                <p>
+
+                    Save faculty time by creating
+                    complete question papers within
+                    seconds.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-card" data-tilt data-reveal>
+
+                <div class="feature-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Pattern Selection
+                </h3>
+
+                <p>
+
+                    Select marks, question types
+                    and patterns according to
+                    examination requirements.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-card" data-tilt data-reveal>
+
+                <div class="feature-icon">
+                    👨‍🏫
+                </div>
+
+                <h3>
+                    Faculty Dashboard
+                </h3>
+
+                <p>
+
+                    Faculty can manage syllabi,
+                    questions and generated
+                    question papers.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-card" data-tilt data-reveal>
+
+                <div class="feature-icon">
+                    🔐
+                </div>
+
+                <h3>
+                    Secure Administration
+                </h3>
+
+                <p>
+
+                    Separate administration and
+                    faculty access keeps the system
+                    organized and secure.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         STATISTICS
+    ========================================== -->
+
+    <section class="stats">
+
+
+        <div class="stats-container">
+
+
+            <div class="stat" data-tilt data-reveal>
+
+                <div
+                    class="stat-number"
+                    data-target="100">
+
+                    0
+
+                </div>
+
+                <div class="stat-label">
+
+                    Question Papers
+
+                </div>
+
+            </div>
+
+
+            <div class="stat" data-tilt data-reveal>
+
+                <div
+                    class="stat-number"
+                    data-target="50">
+
+                    0
+
+                </div>
+
+                <div class="stat-label">
+
+                    Faculty Members
+
+                </div>
+
+            </div>
+
+
+            <div class="stat" data-tilt data-reveal>
+
+                <div
+                    class="stat-number"
+                    data-target="500">
+
+                    0
+
+                </div>
+
+                <div class="stat-label">
+
+                    Questions Generated
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+        © 2026 QGEN-AI — AI Question Paper Generator
+
+        <br>
+
+        Intelligent • Fast • Academic
+
+    </footer>
+
+
+    <!-- =========================================
+         TOAST
+    ========================================== -->
+
+    <div
+        class="toast"
+        id="toast">
+
+        Welcome to QGEN-AI!
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* =====================================
+           BACKGROUND PARTICLES
+        ===================================== */
+
+        const particleContainer =
+            document.getElementById("particles");
+
+
+        for(let i = 0; i < 45; i++){
+
+            const particle =
+                document.createElement("div");
+
+            particle.className =
+                "particle";
+
+            particle.style.left =
+                Math.random() * 100 + "%";
+
+            particle.style.animationDuration =
+                (5 + Math.random() * 8) + "s";
+
+            particle.style.animationDelay =
+                Math.random() * 8 + "s";
+
+            particle.style.width =
+                (2 + Math.random() * 4) + "px";
+
+            particle.style.height =
+                particle.style.width;
+
+            particleContainer.appendChild(
+                particle
+            );
+
+        }
+
+
+        /* =====================================
+           TYPING ANIMATION
+        ===================================== */
+
+        const phrases = [
+
+            "Create papers in seconds.",
+
+            "Generate syllabus-based questions.",
+
+            "Smart assessment made simple.",
+
+            "Empowering modern educators."
+
+        ];
+
+
+        let phraseIndex = 0;
+
+        let charIndex = 0;
+
+        let deleting = false;
+
+
+        const typingText =
+            document.getElementById(
+                "typingText"
+            );
+
+
+        function typeEffect(){
+
+            const current =
+                phrases[phraseIndex];
+
+
+            if(!deleting){
+
+                typingText.textContent =
+                    current.substring(
+                        0,
+                        charIndex + 1
+                    );
+
+                charIndex++;
+
+
+                if(
+                    charIndex ===
+                    current.length
+                ){
+
+                    deleting = true;
+
+                    setTimeout(
+                        typeEffect,
+                        1800
+                    );
+
+                    return;
+
+                }
+
+            }
+
+            else {
+
+                typingText.textContent =
+                    current.substring(
+                        0,
+                        charIndex - 1
+                    );
+
+                charIndex--;
+
+
+                if(charIndex === 0){
+
+                    deleting = false;
+
+                    phraseIndex =
+                        (
+                            phraseIndex + 1
+                        )
+                        %
+                        phrases.length;
+
+                }
+
+            }
+
+
+            setTimeout(
+                typeEffect,
+                deleting
+                    ? 45
+                    : 80
+            );
+
+        }
+
+
+        typeEffect();
+
+
+        /* =====================================
+           BUTTON RIPPLE
+        ===================================== */
+
+        document
+            .querySelectorAll(".ripple-btn")
+            .forEach(button => {
+
+                button.addEventListener(
+                    "click",
+                    function(e){
+
+                        const ripple =
+                            document.createElement(
+                                "span"
+                            );
+
+
+                        ripple.classList.add(
+                            "ripple"
+                        );
+
+
+                        const rect =
+                            this.getBoundingClientRect();
+
+
+                        ripple.style.left =
+                            (
+                                e.clientX -
+                                rect.left
+                            ) + "px";
+
+
+                        ripple.style.top =
+                            (
+                                e.clientY -
+                                rect.top
+                            ) + "px";
+
+
+                        this.appendChild(
+                            ripple
+                        );
+
+
+                        setTimeout(() => {
+
+                            ripple.remove();
+
+                        }, 600);
+
+                    }
+                );
+
+            });
+
+
+        /* =====================================
+           MOBILE MENU
+        ===================================== */
+
+        function toggleMenu(){
+
+            document
+                .getElementById("navLinks")
+                .classList
+                .toggle("active");
+
+        }
+
+
+        /* =====================================
+           ROLE LOGIN DROPDOWN
+        ===================================== */
+
+        function toggleLoginMenu(){
+
+            const menu =
+                document.getElementById(
+                    "loginMenu"
+                );
+
+            menu.classList.toggle(
+                "active"
+            );
+
+        }
+
+
+        /* =====================================
+           CLOSE LOGIN DROPDOWN
+        ===================================== */
+
+        document.addEventListener(
+            "click",
+            function(event){
+
+                const wrapper =
+                    document.querySelector(
+                        ".login-wrapper"
+                    );
+
+                const menu =
+                    document.getElementById(
+                        "loginMenu"
+                    );
+
+
+                if(
+                    wrapper &&
+                    !wrapper.contains(
+                        event.target
+                    )
+                ){
+
+                    menu.classList.remove(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =====================================
+           HERO LOGIN
+        ===================================== */
+
+        function openLoginRoles(event){
+
+            event.preventDefault();
+
+
+            const section =
+                document.getElementById(
+                    "login-roles"
+                );
+
+
+            if(section){
+
+                section.scrollIntoView({
+
+                    behavior:
+                        "smooth"
+
+                });
+
+            }
+
+        }
+
+
+        /* =====================================
+           THEME TOGGLE
+        ===================================== */
+
+        function toggleTheme(){
+
+            var __t = document.body.classList.toggle("light") ? "light" : "dark";
+            if (window.qgenSetTheme) { window.qgenSetTheme(__t); } else { document.documentElement.setAttribute("data-theme", __t); }
+
+
+            const button =
+                document.querySelector(
+                    ".theme-btn"
+                );
+
+
+            if(
+                document.body
+                    .classList
+                    .contains("light")
+            ){
+
+                button.textContent =
+                    "☀️";
+
+
+                showToast(
+                    "Light theme enabled"
+                );
+
+            }
+
+            else {
+
+                button.textContent =
+                    "🌙";
+
+
+                showToast(
+                    "Dark theme enabled"
+                );
+
+            }
+
+        }
+
+
+        /* =====================================
+           TOAST
+        ===================================== */
+
+        function showToast(message){
+
+            const toast =
+                document.getElementById(
+                    "toast"
+                );
+
+
+            toast.textContent =
+                message;
+
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            setTimeout(() => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            }, 2500);
+
+        }
+
+
+        /* =====================================
+           3D EFFECTS
+           Only for mouse devices, and only when
+           the visitor allows motion.
+        ===================================== */
+
+        const canTilt =
+
+            window.matchMedia(
+                "(hover: hover) and (pointer: fine)"
+            ).matches
+
+            &&
+
+            !window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+
+        if(canTilt){
+
+            const hero =
+                document.getElementById("hero");
+
+            const stage =
+                document.getElementById("heroStage");
+
+            const orbs =
+                [
+                    [document.querySelector(".orb1"),  45],
+                    [document.querySelector(".orb2"), -35],
+                    [document.querySelector(".orb3"),  28]
+                ];
+
+            const cubes =
+                [
+                    [document.querySelector(".hc1"),  38],
+                    [document.querySelector(".hc2"), -30],
+                    [document.querySelector(".hc3"),  24]
+                ];
+
+
+            /* hero slab follows the pointer */
+
+            hero.addEventListener(
+                "mousemove",
+                e => {
+
+                    const r =
+                        hero.getBoundingClientRect();
+
+                    const x =
+                        (e.clientX - r.left) / r.width - 0.5;
+
+                    const y =
+                        (e.clientY - r.top) / r.height - 0.5;
+
+
+                    stage.style.transform =
+                        `perspective(1600px)
+                         rotateX(${-y * 11}deg)
+                         rotateY(${x * 16}deg)`;
+
+
+                    cubes.forEach(([el, m]) => {
+
+                        if(el){
+
+                            el.style.translate =
+                                `${x * m}px ${y * m}px`;
+
+                        }
+
+                    });
+
+                }
+            );
+
+
+            hero.addEventListener(
+                "mouseleave",
+                () => {
+
+                    stage.style.transform =
+                        "perspective(1600px) rotateX(0deg) rotateY(0deg)";
+
+                    cubes.forEach(([el]) => {
+
+                        if(el){
+
+                            el.style.translate = "0px 0px";
+
+                        }
+
+                    });
+
+                }
+            );
+
+
+            /* background orbs drift (parallax) */
+
+            document.addEventListener(
+                "mousemove",
+                e => {
+
+                    const x =
+                        e.clientX / window.innerWidth - 0.5;
+
+                    const y =
+                        e.clientY / window.innerHeight - 0.5;
+
+
+                    orbs.forEach(([el, m]) => {
+
+                        if(el){
+
+                            el.style.translate =
+                                `${x * m}px ${y * m}px`;
+
+                        }
+
+                    });
+
+                }
+            );
+
+
+            /* tilt cards */
+
+            document
+                .querySelectorAll("[data-tilt]")
+                .forEach(card => {
+
+                    card.addEventListener(
+                        "mousemove",
+                        e => {
+
+                            const r =
+                                card.getBoundingClientRect();
+
+                            const x =
+                                (e.clientX - r.left) / r.width - 0.5;
+
+                            const y =
+                                (e.clientY - r.top) / r.height - 0.5;
+
+
+                            card.style.transform =
+                                `rotateX(${-y * 15}deg)
+                                 rotateY(${x * 15}deg)
+                                 translateY(-8px)`;
+
+
+                            card.style.setProperty(
+                                "--mx",
+                                (x + 0.5) * 100 + "%"
+                            );
+
+                            card.style.setProperty(
+                                "--my",
+                                (y + 0.5) * 100 + "%"
+                            );
+
+                        }
+                    );
+
+
+                    card.addEventListener(
+                        "mouseleave",
+                        () => {
+
+                            card.style.transform = "";
+
+                        }
+                    );
+
+                });
+
+        }
+
+
+        /* =====================================
+           SCROLL REVEAL  (cards flip up)
+        ===================================== */
+
+        const revealItems =
+            document.querySelectorAll(
+                "[data-reveal]"
+            );
+
+
+        const revealObserver =
+            new IntersectionObserver(
+
+                (entries, obs) => {
+
+                    entries.forEach(entry => {
+
+                        if(entry.isIntersecting){
+
+                            const siblings =
+                                [...entry.target
+                                    .parentElement
+                                    .children];
+
+                            const index =
+                                siblings.indexOf(
+                                    entry.target
+                                );
+
+
+                            entry.target.style
+                                .animationDelay =
+                                    (index * 140) + "ms";
+
+
+                            entry.target
+                                .classList
+                                .add("show");
+
+
+                            obs.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold:
+                        .2
+                }
+
+            );
+
+
+        revealItems.forEach(item => {
+
+            revealObserver.observe(item);
+
+        });
+
+
+        /* =====================================
+           ANIMATED COUNTERS
+        ===================================== */
+
+        const counters =
+            document.querySelectorAll(
+                ".stat-number"
+            );
+
+
+        let counterStarted =
+            false;
+
+
+        const counterObserver =
+            new IntersectionObserver(
+
+                entries => {
+
+                    if(
+                        entries[0].isIntersecting
+                        &&
+                        !counterStarted
+                    ){
+
+                        counterStarted =
+                            true;
+
+
+                        counters.forEach(
+                            counter => {
+
+                                const target =
+                                    +counter
+                                        .dataset
+                                        .target;
+
+
+                                let current =
+                                    0;
+
+
+                                const increment =
+                                    target / 80;
+
+
+                                const update =
+                                    () => {
+
+                                        current +=
+                                            increment;
+
+
+                                        if(
+                                            current <
+                                            target
+                                        ){
+
+                                            counter.textContent =
+                                                Math.ceil(
+                                                    current
+                                                );
+
+
+                                            requestAnimationFrame(
+                                                update
+                                            );
+
+                                        }
+
+                                        else {
+
+                                            counter.textContent =
+                                                target
+                                                + "+";
+
+                                        }
+
+                                    };
+
+
+                                update();
+
+                            }
+                        );
+
+                    }
+
+                }
+
+            );
+
+
+        counterObserver.observe(
+            document.querySelector(
+                ".stats"
+            )
+        );
+
+
+        /* =====================================
+           ESCAPE CLOSE MENU
+        ===================================== */
+
+        document.addEventListener(
+            "keydown",
+            e => {
+
+                if(e.key === "Escape"){
+
+                    document
+                        .getElementById(
+                            "navLinks"
+                        )
+                        .classList
+                        .remove(
+                            "active"
+                        );
+
+
+                    document
+                        .getElementById(
+                            "loginMenu"
+                        )
+                        .classList
+                        .remove(
+                            "active"
+                        );
+
+                }
+
+            }
+        );
+
+
+        /* =====================================
+           WELCOME MESSAGE
+        ===================================== */
+
+        setTimeout(() => {
+
+            showToast(
+                "Welcome to QGEN-AI!"
+            );
+
+        }, 2600);
+
+
+    </script>
+
+
+<script>
+/* apply the saved theme to the index page on load */
+(function(){
+  function sync(){
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    document.body.classList.toggle('light', light);
+    var b = document.querySelector('.theme-btn'); if (b) b.textContent = light ? '☀️' : '🌙';
+  }
+  sync();
+  window.addEventListener('storage', function(e){ if (e.key === 'qgen-theme') setTimeout(sync, 0); });
+})();
+</script>
+<script>
+/* QGEN-AI shared theme: keep every open page in sync with the index toggle */
+(function(){
+  function apply(t){
+    document.documentElement.setAttribute('data-theme',t);
+    var b=document.body; if(!b) return;
+    if(b.classList.contains('dark')||b.classList.contains('light')){b.classList.remove('dark','light');b.classList.add(t);}
+  }
+  window.addEventListener('storage',function(e){ if(e.key==='qgen-theme') apply(e.newValue==='light'?'light':'dark'); });
+  window.qgenSetTheme=function(t){ t=(t==='light')?'light':'dark'; try{localStorage.setItem('qgen-theme',t);}catch(e){} apply(t); return t; };
+  apply(document.documentElement.getAttribute('data-theme'));
+})();
+</script>
+</body>
+
+</html>
